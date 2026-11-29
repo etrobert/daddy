@@ -52,6 +52,7 @@
             user = ./users/paal.nix;
             bindMounts = {
               "/storage/music".isReadOnly = false;
+              # Read-only; Jellyfin reads Transmission downloads from here.
               "/storage/downloads" = { };
               "/var/lib/slskd/downloads" = { };
               # RomM's fixed library path.
@@ -62,6 +63,7 @@
             };
             modules = [
               ./container-romm.nix
+              ./container-jellyfin.nix
               ./romm-oidc-paal.nix
             ];
           })
