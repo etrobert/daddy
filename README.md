@@ -62,6 +62,12 @@ it.
 
 Then `ssh <you>@<you>` works over your tailnet.
 
+## Jellyfin
+
+Paal's container runs Jellyfin at `http://paal:8096` on its tailnet, with read
+access to Transmission's downloads and to `/storage/music`. Add libraries from
+`/storage/downloads` or `/storage/music` in its web UI.
+
 ## Join over WireGuard
 
 daddy runs a WireGuard server for everyone in `wireguard-peers.nix`, at
