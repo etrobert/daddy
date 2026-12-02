@@ -10,6 +10,18 @@
 
   networking.hostName = "daddy";
 
+  # OVH assigns these statically; IPv4 comes over DHCP.
+  networking.interfaces.eno3.ipv6.addresses = [
+    {
+      address = "2001:41d0:403:2a26::1";
+      prefixLength = 128;
+    }
+  ];
+  networking.defaultGateway6 = {
+    address = "2001:41d0:403:2aff:ff:ff:ff:ff";
+    interface = "eno3";
+  };
+
   # Headless: a failed mount must not stop sshd and the network
   systemd.enableEmergencyMode = false;
 
