@@ -42,8 +42,7 @@ in
     enable = true;
     # Lyrics from LRCLIB and other sources, for clients that ask; the web UI
     # doesn't show plugin lyrics yet.
-    # Plugins are WebAssembly, hence the cross package set.
-    plugins = [ pkgs.pkgsCross.wasi32.navidromePlugins.lyrics-plugin ];
+    withPlugins = p: [ p.lyrics-plugin ];
     settings = {
       # All interfaces, so containers reach it for their tailnet. The firewall
       # below keeps the port closed on the public interface, where Caddy serves it.
