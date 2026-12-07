@@ -133,8 +133,8 @@ in
       nd="navidrome --datafolder /var/lib/navidrome --nobanner"
       for _ in $(seq 30); do $nd plugin list > /dev/null 2>&1 && break; sleep 2; done
       $nd plugin rescan
-      # Library access has to be granted before enabling, or it stays disabled.
-      $nd plugin edit nd-lyrics --all-libraries --write-access --config-file ${lyricsConfig}
+      # Library and user access have to be granted before enabling, or it stays disabled.
+      $nd plugin edit nd-lyrics --all-libraries --write-access --all-users --config-file ${lyricsConfig}
       $nd plugin enable nd-lyrics
     '';
   };
