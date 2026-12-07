@@ -38,7 +38,11 @@
     openFirewall = true;
   };
 
-  environment.systemPackages = [ pkgs.neovim ];
+  environment.systemPackages = [
+    pkgs.neovim
+    # For SSH sessions from Ghostty, which set TERM=xterm-ghostty.
+    pkgs.ghostty.terminfo
+  ];
 
   sops.defaultSopsFile = ./secrets.yaml;
 
