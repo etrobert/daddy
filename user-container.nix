@@ -59,6 +59,13 @@ in
         };
       };
 
+      # The host's resolv.conf, copied at start, is empty when it boots before its DHCP lease.
+      networking.useHostResolvConf = false;
+      networking.nameservers = [
+        "9.9.9.9"
+        "1.1.1.1"
+      ];
+
       users.mutableUsers = false;
       security.sudo.wheelNeedsPassword = false;
 
