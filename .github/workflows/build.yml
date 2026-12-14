@@ -1,0 +1,25 @@
+---
+name: Build
+
+"on":
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: daddy
+    runs-on: [self-hosted, Linux]
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build daddy
+        run: |
+          nix build .#nixosConfigurations.daddy.config.system.build.toplevel \
+            --print-build-logs \
+            --no-link
