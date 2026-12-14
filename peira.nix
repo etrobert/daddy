@@ -16,4 +16,8 @@
     internalInterfaces = [ "ve-+" ];
     externalInterface = "eno3";
   };
+
+  services.caddy.virtualHosts."dav.etiennerobert.com".extraConfig = /* caddy */ ''
+    reverse_proxy 10.233.1.2:5232
+  '';
 }
