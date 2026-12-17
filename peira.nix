@@ -17,7 +17,15 @@
     externalInterface = "eno3";
   };
 
-  services.caddy.virtualHosts."dav.etiennerobert.com".extraConfig = /* caddy */ ''
-    reverse_proxy 10.233.1.2:5232
-  '';
+  services.caddy.virtualHosts = {
+    "dav.etiennerobert.com".extraConfig = /* caddy */ ''
+      reverse_proxy 10.233.1.2:5232
+    '';
+    "www.ladiablerietattoo.com".extraConfig = /* caddy */ ''
+      reverse_proxy 10.233.1.2:3000
+    '';
+    "ladiablerietattoo.com".extraConfig = /* caddy */ ''
+      redir https://www.ladiablerietattoo.com{uri} permanent
+    '';
+  };
 }
