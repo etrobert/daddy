@@ -67,7 +67,7 @@
               ./romm-oidc-paal.nix
             ];
           })
-          ./peira.nix
+          (import ./peira.nix { inherit etrobert-setup; })
           ./slskd.nix
           ./transmission.nix
           ./wireguard.nix
