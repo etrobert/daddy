@@ -1,3 +1,10 @@
+{ etrobert-setup }:
+{ config, ... }:
+let
+  inherit (config.containers.peira) localAddress;
+  inherit (etrobert-setup.nixosConfigurations.peira.config) ports;
+  proxy = port: /* caddy */ "reverse_proxy ${localAddress}:${toString port}";
+in
 {
   containers.peira = {
     autoStart = true;
@@ -18,12 +25,8 @@
   };
 
   services.caddy.virtualHosts = {
-    "dav.etiennerobert.com".extraConfig = /* caddy */ ''
-      reverse_proxy 10.233.1.2:5232
-    '';
-    "www.ladiablerietattoo.com".extraConfig = /* caddy */ ''
-      reverse_proxy 10.233.1.2:3000
-    '';
+    "dav.etiennerobert.com".extraConfig = proxy ports.radicale;
+    "www.ladiablerietattoo.com".extraConfig = proxy ports.diablerie;
     "ladiablerietattoo.com".extraConfig = /* caddy */ ''
       redir https://www.ladiablerietattoo.com{uri} permanent
     '';
