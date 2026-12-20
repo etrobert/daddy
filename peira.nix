@@ -26,6 +26,7 @@ in
 
   services.caddy.virtualHosts = {
     "dav.etiennerobert.com".extraConfig = proxy ports.radicale;
+    "ntfy.etiennerobert.com".extraConfig = proxy ports.ntfy;
     "www.ladiablerietattoo.com".extraConfig = proxy ports.diablerie;
     "ladiablerietattoo.com".extraConfig = /* caddy */ ''
       redir https://www.ladiablerietattoo.com{uri} permanent
