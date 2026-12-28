@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 {
   nixpkgs.hostPlatform = "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = true;
@@ -32,9 +32,6 @@
       KbdInteractiveAuthentication = false;
     };
   };
-
-  # setup's module opens mosh on the tailnet only, which daddy is not on.
-  programs.mosh.openFirewall = lib.mkForce true;
 
   services.caddy = {
     enable = true;
