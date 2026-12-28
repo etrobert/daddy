@@ -9,6 +9,8 @@ in
     # Readable by everyone, so downloads can be pulled over SSH as a normal user.
     downloadDirPermissions = "755";
     settings = {
+      # Others can only hardlink files they can write.
+      umask = "002";
       download-dir = dir;
       # All interfaces, so containers reach it. The firewall below keeps the
       # port closed on the public interface.
