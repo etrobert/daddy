@@ -1,6 +1,6 @@
 { config, lib, ... }:
 let
-  dir = "/storage/downloads";
+  dir = "/storage/data/torrents";
 in
 {
   services.transmission = {

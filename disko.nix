@@ -80,9 +80,10 @@ in
           # Otherwise `zfs create` and `zfs mount -a` mount it before /storage, which then hides it.
           options.mountpoint = "legacy";
         };
-        downloads = {
+        # Torrents and the media library share it, as hardlinks can't cross datasets.
+        data = {
           type = "zfs_fs";
-          mountpoint = "/storage/downloads";
+          mountpoint = "/storage/data";
           options.mountpoint = "legacy";
         };
         roms = {

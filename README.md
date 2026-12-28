@@ -13,7 +13,7 @@ push that does not build is skipped and the box keeps its current system.
 
 ## Transmission
 
-Downloads land in `/storage/downloads`. Open the web UI through an SSH tunnel,
+Downloads land in `/storage/data/torrents`. Open the web UI through an SSH tunnel,
 then browse to <http://localhost:9091>:
 
 ```sh
@@ -66,7 +66,7 @@ Then `ssh <you>@<you>` works over your tailnet.
 
 Paal's container runs Jellyfin at `http://paal:8096` on its tailnet, with read
 access to Transmission's downloads and to `/storage/music`. Add libraries from
-`/storage/downloads` or `/storage/music` in its web UI.
+`/storage/data/torrents` or `/storage/music` in its web UI.
 
 ## Join over WireGuard
 
