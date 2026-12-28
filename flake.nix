@@ -41,6 +41,12 @@
           etrobert-setup.nixosModules.creatures
           etrobert-setup.nixosModules.rift-radar
           etrobert-setup.nixosModules.umami
+          {
+            programs.mosh = {
+              enable = true;
+              package = etrobert-setup.packages.x86_64-linux.mosh;
+            };
+          }
           ./configuration.nix
           ./disko.nix
           ./lidarr.nix
