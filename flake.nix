@@ -41,6 +41,7 @@
           etrobert-setup.nixosModules.creatures
           etrobert-setup.nixosModules.rift-radar
           etrobert-setup.nixosModules.umami
+          etrobert-setup.nixosModules.mosh
           ./configuration.nix
           ./disko.nix
           ./lidarr.nix
