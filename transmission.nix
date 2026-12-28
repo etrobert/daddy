@@ -7,7 +7,7 @@ in
     enable = true;
     openPeerPorts = true;
     # Readable by everyone, so downloads can be pulled over SSH as a normal user.
-    downloadDirPermissions = "775";
+    downloadDirPermissions = "755";
     settings = {
       # Group-writable: the kernel only lets others hardlink files they can write.
       umask = "002";
