@@ -20,7 +20,7 @@ in
     bindMounts."/storage/data".isReadOnly = false;
   };
 
-  # Radarr and Sonarr create their libraries in it as soft, but /storage/data is root's.
+  # Radarr and Sonarr run as soft, who can't write to /storage/data.
   systemd.tmpfiles.settings.media."/storage/data/media".d = {
     user = "soft";
     group = "users";
