@@ -20,7 +20,7 @@ in
     bindMounts."/storage/data".isReadOnly = false;
   };
 
-  # soft runs Radarr and Sonarr in peira.
+  # Radarr and Sonarr create their libraries in it as soft, but /storage/data is root's.
   systemd.tmpfiles.settings.media."/storage/data/media".d = {
     user = "soft";
     group = "users";
