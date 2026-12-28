@@ -16,6 +16,14 @@ in
     hostAddress = "10.233.1.1";
     localAddress = "10.233.1.2";
     enableTun = true;
+    # One mount for torrents and media, as hardlinks can't cross mounts.
+    bindMounts."/storage/data".isReadOnly = false;
+  };
+
+  # soft runs Radarr and Sonarr in peira.
+  systemd.tmpfiles.settings.media."/storage/data/media".d = {
+    user = "soft";
+    group = "users";
   };
 
   networking.nat = {
