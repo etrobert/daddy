@@ -1,14 +1,16 @@
 { config, lib, ... }:
 let
-  dir = "/storage/downloads";
+  dir = "/storage/data/torrents";
 in
 {
   services.transmission = {
     enable = true;
     openPeerPorts = true;
     # Readable by everyone, so downloads can be pulled over SSH as a normal user.
-    downloadDirPermissions = "755";
+    downloadDirPermissions = "775";
     settings = {
+      # Group-writable: the kernel only lets others hardlink files they can write.
+      umask = "002";
       download-dir = dir;
       # All interfaces, so containers reach it. The firewall below keeps the
       # port closed on the public interface.

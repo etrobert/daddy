@@ -13,7 +13,7 @@ push that does not build is skipped and the box keeps its current system.
 
 ## Transmission
 
-Downloads land in `/storage/downloads`. Open the web UI through an SSH tunnel,
+Downloads land in `/storage/data/torrents`. Open the web UI through an SSH tunnel,
 then browse to <http://localhost:9091>:
 
 ```sh

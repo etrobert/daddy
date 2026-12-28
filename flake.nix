@@ -53,7 +53,7 @@
             bindMounts = {
               "/storage/music".isReadOnly = false;
               # Read-only; Jellyfin reads Transmission downloads from here.
-              "/storage/downloads" = { };
+              "/storage/downloads".hostPath = "/storage/data/torrents";
               "/var/lib/slskd/downloads" = { };
               # RomM's fixed library path.
               "/var/lib/romm/library" = {
